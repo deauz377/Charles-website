@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interior Design Studio</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    transition: 0.3s;
+}
+
+.navbar.scrolled {
+    background: rgba(0,0,0,0.9);
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: rgba(0,0,0,0.95);
+        flex-direction: column;
+        width: 220px;
+        display: none;
+        padding: 20px;
+    }
+    .nav-links.show { display: flex; }
+    .menu-toggle { display: block; }
+}
+
+/* ================= SLIDER ================= */
+.slider {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: 1s;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide.active { opacity: 1; }
+
+.text {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    color: white;
+    max-width: 500px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(-50%) translateY(0); }
+    50% { transform: translateY(-50%) translateY(-10px); }
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #ff6600, #ff3300);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+    padding: 100px 20px;
+    scroll-margin-top: 80px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+.subtitle {
+    color: #555;
+    margin-bottom: 40px;
+}
+
+/* Reveal animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ABOUT */
+.about-features {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.feature {
+    background: #f4f4f4;
+    padding: 25px;
+    width: 260px;
+    border-radius: 10px;
+}
+
+/* SERVICES */
+.cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.card {
+    background: white;
+    padding: 30px;
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* PORTFOLIO */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 15px;
+}
+.project {
+    position: relative;
+    overflow: hidden;
+}
+.project img {
+    width: 100%;
+    transition: 0.4s;
+}
+.project:hover img {
+    transform: scale(1.1);
+}
+.overlay {
+    position: absolute;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    width: 100%;
+    padding: 10px;
+    opacity: 0;
+    transition: 0.3s;
+}
+.project:hover .overlay { opacity: 1; }
+
+/* PROCESS */
+.process-steps {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.step {
+    background: white;
+    padding: 25px;
+    width: 240px;
+    border-radius: 10px;
+}
+
+/* TESTIMONIALS */
+.testimonial-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.testimonial {
+    background: #f4f4f4;
+    padding: 25px;
+    width: 280px;
+    border-radius: 10px;
+    font-style: italic;
+}
+
+/* CONTACT */
+.contact-box {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+}
+form input, form textarea {
+    padding: 10px;
+}
+form button {
+    background: linear-gradient(45deg,#ff6600,#ff3300);
+    color: white;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+}
+
+/* CTA */
+.final-cta {
+    background: linear-gradient(45deg,#ff6600,#ff3300);
+    color: white;
+}
+
+/* FOOTER */
+.footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo"><i>CMM Insect Control</i></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- HERO -->
+<div class="slider" id="home">
+    <div class="slide active">
+        <img src="int1.jpeg">
+        <div class="text">
+            <h1>Welcome to Charlse Interior Design</h1>
+            <p>We build great solutions for your home and business</p>
+            <button class="btn">Learn More</button>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="int14.jpeg">
+        <div class="text">
+            <h1>our Design Philosophy</h1>
+            <p>Our philosophy is to create spaces that are not only beautiful but also functional and sustainable.</p>
+            <button class="btn">Get Started</button>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="int12.jpeg">
+        <div class="text">
+            <h1>Modern Solutions for Today</h1>
+            <p>Transform your space with our innovative design approach</p>
+            <button class="btn">Contact Us</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section reveal" style="background:#fafafa;">
+  <div class="container">
+    <h2 style="font-size:2.8rem; color:#333;">Designing Spaces, Crafting Experiences</h2>
+    <p class="subtitle" style="font-size:1.1rem; color:#666; max-width:700px; margin:20px auto;">
+      We blend elegance, functionality, and personality to create interiors that inspire. Every space we touch is a reflection of your style and needs.
+    </p>
+    
+    <!-- Features -->
+    <div class="about-features" style="margin-top:40px;">
+      <div class="feature" style="background:#fff; box-shadow:0 5px 15px rgba(0,0,0,0.08);">Personalized Designs</div>
+      <div class="feature" style="background:#fff; box-shadow:0 5px 15px rgba(0,0,0,0.08);">Space Optimization</div>
+      <div class="feature" style="background:#fff; box-shadow:0 5px 15px rgba(0,0,0,0.08);">Sustainable Materials</div>
+      <div class="feature" style="background:#fff; box-shadow:0 5px 15px rgba(0,0,0,0.08);">End-to-End Service</div>
+    </div>
+
+    <!-- Optional Image -->
+    <div style="margin-top:50px;">
+      <img src="https://images.unsplash.com/photo-1586023492120-42755d3c73ff?auto=format&fit=crop&w=1200&q=80" alt="Our Studio" style="width:100%; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+    </div>
+
+    <!-- CTA -->
+    <div style="margin-top:40px;">
+      <a href="#portfolio" class="btn" style="font-size:1.1rem;">Explore Our Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section reveal">
+    <div class="container">
+        <h2>Our Services</h2>
+        <div class="cards">
+            <div class="card">Residential Interior Design</div>
+            <div class="card">Office & Commercial Spaces</div>
+            <div class="card">Styling & Space Planning</div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section reveal">
+    <div class="container">
+        <h2>Our Work</h2>
+        <div class="gallery">
+            <div class="project"><img src="pic10.png"><div class="overlay"></div></div>
+            <div class="project"><img src="pic12.jpg"><div class="overlay"></div></div>
+            <div class="project"><img src="pic14.jpg"><div class="overlay"></div></div>
+        </div>
+    </div>
+</section>
+<!-- VIDEOS -->
+<section id="videos" class="section reveal">
+  <div class="container">
+    <h2>Our work</h2>
+    <div class="gallery">
+      <video width="400" controls>
+        <source src="vid1.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <video width="400" controls>
+        <source src="vid2.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section reveal">
+    <div class="container">
+        <h2>Our Process</h2>
+        <div class="process-steps">
+            <div class="step">Consultation</div>
+            <div class="step">Design & Planning</div>
+            <div class="step">Execution</div>
+            <div class="step">Final Styling</div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section reveal">
+    <div class="container">
+        <h2>Client Reviews</h2>
+        <div class="testimonial-cards">
+            <div class="testimonial">“Absolutely transformed our home.”</div>
+            <div class="testimonial">“Professional and elegant designs.”</div>
+            <div class="testimonial">“Highly recommended.”</div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section reveal">
+    <div class="container">
+        <h2>Let’s Design Your Space</h2>
+        <div class="contact-box">
+            <form>
+                <input placeholder="Name" required>
+                <input placeholder="Email" required>
+                <textarea placeholder="Tell us about your space"></textarea>
+                <button>Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section final-cta reveal">
+    <div class="container">
+        <h2>Ready to Begin?</h2>
+        <a href="#contact" class="btn">Schedule Consultation</a>
+    </div>
+</section>
+
+<footer class="footer">
+    © 2026 Interior Design Studio
+</footer>
+
+<a href="https://wa.me/254796874021" class="whatsapp-float">WhatsApp</a>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+setInterval(() => {
+    slides.forEach(s => s.classList.remove("active"));
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 5000);
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+window.addEventListener("scroll", () => {
+    document.querySelector(".navbar")
+        .classList.toggle("scrolled", window.scrollY > 50);
+
+    document.querySelectorAll(".reveal").forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+            el.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
